@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b2c"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101b2c'/%3E%3Cpath d='M13 46V18h6l13 17 13-17h6v28h-7V29L32 44 20 29v17z' fill='%237de9ec'/%3E%3C/svg%3E"><title>NEON HARBOR — Open City</title>
+<style>
+:root{--ink:#f6f7ff;--muted:#a9bad0;--cyan:#7de9ec;--gold:#ffcf79}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b2b;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}canvas{display:block;width:100%;height:100%;touch-action:none}#hud{position:fixed;inset:0;pointer-events:none}.topbar{position:absolute;left:28px;top:24px;display:flex;align-items:center;gap:14px}.brand{font-size:11px;font-weight:900;letter-spacing:.23em;color:#d9faff;text-shadow:0 2px 15px #59dce9}.brand span{color:var(--gold)}.district{padding:9px 13px;border:1px solid #ffffff25;background:#0d1828b8;border-radius:20px;font-size:10px;letter-spacing:.16em;color:#d3dce8;text-transform:uppercase;backdrop-filter:blur(8px)}.status{position:absolute;right:28px;top:23px;width:190px;padding:13px 15px;border:1px solid #ffffff22;border-radius:13px;background:#0d1828c9;backdrop-filter:blur(8px);box-shadow:0 10px 40px #07111c55}.clock{font-size:19px;font-weight:750;letter-spacing:.04em}.weather{font-size:10px;color:var(--muted);letter-spacing:.13em;margin-top:3px}.cash{display:flex;justify-content:space-between;margin-top:12px;font-size:11px}.cash b{color:var(--gold);font-size:13px}.mission{position:absolute;left:28px;top:82px;width:238px;padding:15px 16px;border-left:2px solid var(--cyan);background:linear-gradient(90deg,#102334dc,#10233475);text-shadow:0 1px 5px #0a1620}.eyebrow{font-size:9px;letter-spacing:.2em;color:var(--cyan);font-weight:850}.mission h2{font-size:15px;margin:6px 0 5px;letter-spacing:.02em}.mission p{font-size:11px;color:#bfccda;line-height:1.55;margin:0}.objective{margin-top:11px;color:var(--gold);font-size:10px;letter-spacing:.05em}.objective i{display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--gold)}#mapbox{position:absolute;right:28px;bottom:30px;width:168px;height:168px;border:1px solid #e8faff55;border-radius:50%;overflow:hidden;box-shadow:0 5px 35px #06111b99,0 0 0 5px #10223488}#minimap{width:100%;height:100%}.maplabel{position:absolute;right:37px;bottom:205px;font-size:9px;letter-spacing:.2em;color:#d8e6ec;text-shadow:0 2px 8px #000}.controls{position:absolute;left:28px;bottom:26px;font-size:10px;line-height:2;color:#d0dbe4;letter-spacing:.04em;text-shadow:0 2px 5px #000}.key{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;margin:0 3px;border:1px solid #d7eff34a;border-radius:5px;background:#102234b8;color:#f5fbff;font-size:9px;font-weight:800}.prompt{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);padding:11px 17px;border-radius:9px;background:#102334e8;border:1px solid #7de9ec55;color:white;font-size:11px;letter-spacing:.04em;opacity:0;transition:opacity .2s}.prompt.show{opacity:1}.toast{position:absolute;left:50%;top:24%;transform:translate(-50%,-10px);padding:12px 18px;background:#102334e8;border:1px solid #ffcf7955;border-radius:9px;font-size:12px;color:#ffdfa5;opacity:0;transition:.35s}.toast.show{opacity:1;transform:translate(-50%,0)}.intro{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#142a3b85,#091321d9 75%);pointer-events:auto;transition:opacity .8s}.intro.hide{opacity:0;pointer-events:none}.card{width:min(520px,calc(100% - 34px));padding:36px 38px 31px;border:1px solid #ffffff24;border-radius:20px;background:linear-gradient(145deg,#172b3deF,#0d1828f5);box-shadow:0 24px 100px #020913b8;text-align:center}.tag{color:var(--cyan);font-size:9px;letter-spacing:.3em;font-weight:900}.card h1{font-size:clamp(34px,8vw,60px);line-height:.95;letter-spacing:-.06em;margin:15px 0 13px}.card h1 em{font-style:normal;color:var(--gold)}.card p{max-width:390px;margin:0 auto;color:#b8c5d3;font-size:13px;line-height:1.65}.start{margin-top:24px;padding:13px 24px;border:0;border-radius:7px;background:linear-gradient(100deg,#74e3e8,#a0f1df);color:#08202a;font-size:11px;letter-spacing:.16em;font-weight:950;cursor:pointer;box-shadow:0 7px 25px #68e1dc45}.start:hover{filter:brightness(1.1);transform:translateY(-1px)}.hint{margin-top:18px!important;font-size:10px!important;color:#778da2!important;letter-spacing:.06em}.mobile{display:none;pointer-events:auto;position:absolute;bottom:25px;left:20px;gap:6px}.mobile button{width:42px;height:42px;background:#102334bb;border:1px solid #d7eff344;border-radius:12px;color:white;font-size:17px;touch-action:none}.mobile .pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}.mobile .up{grid-column:2}.mobile .left{grid-column:1;grid-row:2}.mobile .down{grid-column:2;grid-row:2}.mobile .right{grid-column:3;grid-row:2}.mobile .act{align-self:end;width:58px;height:58px;border-radius:50%;color:var(--gold);font-size:10px;font-weight:900}@media(max-width:700px){.topbar{left:14px;top:14px}.status{right:12px;top:12px;transform:scale(.85);transform-origin:top right}.mission{left:14px;top:65px;width:190px;padding:11px 12px}.mission p{font-size:10px}.controls{display:none}#mapbox{right:14px;bottom:18px;width:125px;height:125px}.maplabel{right:20px;bottom:148px}.mobile{display:flex}.prompt{bottom:165px}.card{padding:30px 22px}}
+</style>
+</head>
+<body><canvas id="game"></canvas><div id="hud">
+<div class="topbar"><div class="brand">N<span>✦</span> HARBOR</div><div class="district" id="district">OLD QUARTER</div></div>
+<div class="mission"><div class="eyebrow">✦ &nbsp; FIRST LIGHT</div><h2>A little room to roam</h2><p>The city is yours. Find the glowing beacon at the waterfront and take the scenic route.</p><div class="objective" id="objective"><i></i>Reach the golden marker</div></div>
+<div class="status"><div class="clock" id="clock">18:42</div><div class="weather">◒ &nbsp; CLEAR EVENING</div><div class="cash"><span>WALLET</span><b id="cash">$ 2,450</b></div></div>
+<div class="maplabel">CITY MAP</div><div id="mapbox"><canvas id="minimap" width="168" height="168"></canvas></div>
+<div class="controls"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> move &nbsp; <span class="key">E</span> enter / exit &nbsp; <span class="key">SHIFT</span> sprint<br><span class="key">MOUSE</span> look &nbsp; <span class="key">SPACE</span> brake / roll &nbsp; <span class="key">R</span> radio</div>
+<div class="prompt" id="prompt">[ E ] &nbsp; BORROW THIS RIDE</div><div class="toast" id="toast">A new view, a new story.</div>
+<div class="mobile"><div class="pad"><button class="up" data-key="w">▲</button><button class="left" data-key="a">◀</button><button class="down" data-key="s">▼</button><button class="right" data-key="d">▶</button></div><button class="act" data-key="e">ACTION</button></div>
+<div class="intro" id="intro"><section class="card"><div class="tag">LUMEN STUDIO &nbsp;·&nbsp; PRESENTS</div><h1>NEON<br><em>HARBOR</em></h1><p>A sun-warmed city, a full tank, and nowhere you need to be. Walk the waterfront, find a ride, and make the evening your own.</p><button class="start" id="start">STEP INTO THE CITY&nbsp; →</button><p class="hint">WASD TO MOVE &nbsp;·&nbsp; E TO DRIVE &nbsp;·&nbsp; SOUND ON FOR THE FULL MOOD</p></section></div>
+</div>
+<script>
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),mini=document.getElementById('minimap'),mctx=mini.getContext('2d');
+let W=0,H=0,dpr=1,camera={x:0,y:0},started=false,time=0,radio=0,cash=2450,objectiveDone=false,toastTimer=0;
+const keys=new Set(), player={x:0,y:0,vx:0,vy:0,angle:-Math.PI/2,walking:0,inCar:null,health:100};
+const CELL=480,ROAD=102,WORLD=2880, rng=(n)=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const buildings=[],props=[],cars=[];
+// World layout, city blocks, pocket parks, rooftop detail and parked traffic are seeded for a lived-in feel.
+function buildWorld(){
+ for(let gy=-3;gy<4;gy++)for(let gx=-3;gx<4;gx++){
+  const cx=gx*CELL,cy=gy*CELL,seed=(gx+5)*17+(gy+5)*83;
+  if(gx===0&&gy===0){props.push({type:'park',x:cx,y:cy,w:CELL-ROAD,h:CELL-ROAD});continue}
+  for(let i=0;i<3;i++){
+   const x=cx-175+(i%2)*172+(rng(seed+i)*36),y=cy-170+Math.floor(i/2)*177+(rng(seed+i+8)*28);
+   const w=112+rng(seed+i+15)*48,h=105+rng(seed+i+22)*48;
+   buildings.push({x,y,w,h,color:['#d9c9ad','#c5b7a5','#b8c4c0','#dfc8a9','#c9ccd0','#b9aa9a'][Math.floor(rng(seed+i+42)*6)],roof:['#63717a','#8e8173','#72827e','#88776d'][Math.floor(rng(seed+i+59)*4)],seed:seed+i});
+  }
+  if(rng(seed+99)>.4)props.push({type:'plaza',x:cx+(rng(seed+8)-.5)*150,y:cy+(rng(seed+9)-.5)*140,w:60,h:60});
+ }
+ for(let i=0;i<32;i++){
+  const axis=i%2===0,road=Math.floor(i/2)*CELL-3*CELL;
+  const along=(rng(i+500)-.5)*WORLD*1.35;
+  cars.push({x:axis?road+ (rng(i+22)>.5?31:-31):along,y:axis?along:road+(rng(i+23)>.5?31:-31),angle:axis?(rng(i+30)>.5?Math.PI/2:-Math.PI/2):(rng(i+31)>.5?0:Math.PI),color:['#e6b866','#46677a','#c9d2cc','#a75c53','#567d6a','#d7d1c5'][i%6],speed:0,ai: i<10});
+ }
+}
+buildWorld();
+const beacon={x:960,y:960};
+cars.push({x:-480,y:-480,angle:0,color:'#e6b866',speed:0,ai:false});player.x=-565;player.y=-480;player.angle=-Math.PI/2;
+let zoom=1;
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r);}
+function drawRoads(){
+ ctx.fillStyle='#779080';ctx.fillRect(-WORLD,-WORLD,WORLD*2,WORLD*2);
+ // soft, irregular city lawns
+ for(let y=Math.floor((camera.y-H/zoom)/42)*42;y<camera.y+H/zoom;y+=42)for(let x=Math.floor((camera.x-W/zoom)/42)*42;x<camera.x+W/zoom;x+=42){const n=rng((x+WORLD)*.15+(y+WORLD)*.43);if(n>.85){ctx.fillStyle=`rgba(202,211,154,${(n-.82)*.15})`;ctx.fillRect(x,y,25,18)}}
+ for(let k=-3;k<=3;k++){
+  const p=k*CELL;
+  // roads have pale stone sidewalks, asphalt and edge seams
+  ctx.fillStyle='#b9b8a4';ctx.fillRect(p-ROAD/2-13,-WORLD,ROAD+26,WORLD*2);ctx.fillRect(-WORLD,p-ROAD/2-13,WORLD*2,ROAD+26);
+  ctx.fillStyle='#4b5557';ctx.fillRect(p-ROAD/2,-WORLD,ROAD,WORLD*2);ctx.fillRect(-WORLD,p-ROAD/2,WORLD*2,ROAD);
+  ctx.fillStyle='#3d494b';ctx.fillRect(p-ROAD/2+5,-WORLD,ROAD-10,WORLD*2);ctx.fillRect(-WORLD,p-ROAD/2+5,WORLD*2,ROAD-10);
+  ctx.strokeStyle='#e7d89a99';ctx.lineWidth=2;ctx.setLineDash([17,21]);ctx.beginPath();ctx.moveTo(p,-WORLD);ctx.lineTo(p,WORLD);ctx.moveTo(-WORLD,p);ctx.lineTo(WORLD,p);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#d9e3da45';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p-ROAD/2+7,-WORLD);ctx.lineTo(p-ROAD/2+7,WORLD);ctx.moveTo(p+ROAD/2-7,-WORLD);ctx.lineTo(p+ROAD/2-7,WORLD);ctx.moveTo(-WORLD,p-ROAD/2+7);ctx.lineTo(WORLD,p-ROAD/2+7);ctx.moveTo(-WORLD,p+ROAD/2-7);ctx.lineTo(WORLD,p+ROAD/2-7);ctx.stroke();
+  for(let j=-3;j<=3;j++){const q=j*CELL, s=ROAD/2-8;ctx.fillStyle='#e4e6d9aa';for(let n=0;n<6;n++){ctx.fillRect(p-s+n*8,q-s+3,4,22);ctx.fillRect(p-s+3,q-s+n*8,22,4)}}
+ }
+}
+function drawBuilding(b){
+ const {x,y,w,h,seed}=b;ctx.fillStyle='#1f2c2d55';rr(ctx,x+9,y+12,w,h,5);ctx.fill();ctx.fillStyle=b.color;rr(ctx,x,y,w,h,4);ctx.fill();
+ ctx.fillStyle=b.roof;rr(ctx,x+7,y+7,w-14,h-14,3);ctx.fill();ctx.strokeStyle='#ffffff36';ctx.lineWidth=2;ctx.strokeRect(x+8,y+8,w-16,h-16);
+ // roof geometry: skylights, HVAC boxes and soft shadow
+ ctx.fillStyle='#ffffff20';ctx.fillRect(x+12,y+12,w-24,3);
+ for(let n=0;n<2+(seed%3);n++){const rx=x+18+rng(seed+n+4)*(w-45),ry=y+18+rng(seed+n+14)*(h-48);ctx.fillStyle='#d5d9d238';rr(ctx,rx,ry,17,12,2);ctx.fill();ctx.fillStyle='#28363855';ctx.fillRect(rx+3,ry+3,10,2)}
+ // front-facing windows
+ ctx.fillStyle='#f6d79d99';for(let n=0;n<Math.floor(w/25);n++){ctx.fillRect(x+13+n*24,y+h-5,10,3);ctx.fillRect(x+13+n*24,y+2,10,3)}
+}
+function drawPark(p){
+ const x=p.x-CELL/2+6,y=p.y-CELL/2+6,w=CELL-12,h=CELL-12;
+ ctx.fillStyle='#577b66';rr(ctx,x+8,y+10,w,h,15);ctx.fill();ctx.fillStyle='#8cae81';rr(ctx,x,y,w,h,15);ctx.fill();
+ ctx.fillStyle='#c9be9a';rr(ctx,x+w*.42,y+10,34,h-20,14);ctx.fill();rr(ctx,x+10,y+h*.47,w-20,30,14);ctx.fill();
+ ctx.fillStyle='#6f9877';ctx.beginPath();ctx.ellipse(x+w*.5,y+h*.5,67,56,0,0,Math.PI*2);ctx.fill();
+ for(let i=0;i<32;i++){const tx=x+20+rng(i+20)* (w-40),ty=y+20+rng(i+80)*(h-40);if(Math.abs(tx-(x+w/2))<35||Math.abs(ty-(y+h/2))<18)continue;drawTree(tx,ty,7+rng(i+130)*5)}
+ ctx.fillStyle='#f4dc9c';ctx.beginPath();ctx.arc(x+w*.5,y+h*.5,7,0,7);ctx.fill();ctx.fillStyle='#fff5ce';ctx.beginPath();ctx.arc(x+w*.5,y+h*.5,3,0,7);ctx.fill();
+}
+function drawTree(x,y,r){ctx.fillStyle='#263a3155';ctx.beginPath();ctx.ellipse(x+3,y+6,r*1.2,r*.78,0,0,7);ctx.fill();ctx.fillStyle='#537457';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.fillStyle='#85a87c';ctx.beginPath();ctx.arc(x-r*.28,y-r*.35,r*.55,0,7);ctx.fill()}
+function drawWorld(){
+ drawRoads();
+ for(const p of props){if(p.type==='park')drawPark(p);else{ctx.fillStyle='#8c9f84';rr(ctx,p.x-26,p.y-22,52,44,8);ctx.fill();ctx.fillStyle='#d6c6a5';ctx.fillRect(p.x-18,p.y-2,36,4);drawTree(p.x-15,p.y-12,5);drawTree(p.x+14,p.y+12,5)}}
+ for(const b of buildings){if(Math.abs(b.x-camera.x)<W+200&&Math.abs(b.y-camera.y)<H+200)drawBuilding(b)}
+ // decorative street trees on sidewalks
+ for(let ix=-3;ix<=3;ix++)for(let iy=-3;iy<=3;iy++){const a=ix*CELL,b=iy*CELL;for(let s=-1;s<=1;s+=2){drawTree(a+s*72,b-155,8);drawTree(a+s*72,b+155,8);drawTree(a-155,b+s*72,8);drawTree(a+155,b+s*72,8)}}
+}
+function drawBeacon(){if(objectiveDone)return;const pulse=.5+.5*Math.sin(time*2.7),x=beacon.x,y=beacon.y;ctx.save();ctx.translate(x,y);ctx.fillStyle=`rgba(255,205,111,${.10+pulse*.11})`;ctx.beginPath();ctx.arc(0,0,25+pulse*10,0,7);ctx.fill();ctx.strokeStyle=`rgba(255,218,139,${.58+pulse*.35})`;ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,13+pulse*5,0,7);ctx.stroke();ctx.fillStyle='#ffe2a0';ctx.beginPath();ctx.moveTo(0,-38);ctx.lineTo(7,-25);ctx.lineTo(0,-12);ctx.lineTo(-7,-25);ctx.closePath();ctx.fill();ctx.restore()}
+
+function drawCar(c){ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.angle);ctx.fillStyle='#182a2c66';rr(ctx,-24,-39,48,82,12);ctx.fill();ctx.fillStyle=c.color;rr(ctx,-23,-42,46,80,11);ctx.fill();ctx.fillStyle='#25383c';rr(ctx,-17,-24,34,40,8);ctx.fill();ctx.fillStyle='#80a6a8';rr(ctx,-15,-21,30,13,4);ctx.fill();ctx.fillStyle='#9bbabb';rr(ctx,-15,1,30,11,4);ctx.fill();ctx.fillStyle='#e7e5d3';ctx.fillRect(-18,-35,9,4);ctx.fillRect(9,-35,9,4);ctx.fillStyle='#f9b575';ctx.fillRect(-18,32,8,4);ctx.fillRect(10,32,8,4);ctx.fillStyle='#212a2b';ctx.fillRect(-26,-26,4,14);ctx.fillRect(22,-26,4,14);ctx.fillRect(-26,17,4,14);ctx.fillRect(22,17,4,14);ctx.restore()}
+function drawHero(){
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle+Math.PI/2);const step=player.inCar?0:Math.sin(player.walking)*3.3;
+ ctx.fillStyle='#17232755';ctx.beginPath();ctx.ellipse(0,7,13,18,0,0,7);ctx.fill();
+ ctx.strokeStyle='#e9b79f';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-4,7);ctx.lineTo(-5+step,17);ctx.moveTo(4,7);ctx.lineTo(5-step,17);ctx.stroke();
+ ctx.strokeStyle='#273542';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-5+step,17);ctx.lineTo(-5+step,23);ctx.moveTo(5-step,17);ctx.lineTo(5-step,23);ctx.stroke();
+ ctx.strokeStyle='#e8b59b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-8,-5);ctx.lineTo(-13+step,-1);ctx.moveTo(8,-5);ctx.lineTo(13-step,-1);ctx.stroke();
+ ctx.fillStyle='#55b8ad';rr(ctx,-9,-11,18,23,6);ctx.fill();ctx.fillStyle='#d5cc9b';ctx.fillRect(-1,-9,2,17);
+ ctx.fillStyle='#e8b89e';rr(ctx,-3,-16,6,7,2);ctx.fill();ctx.beginPath();ctx.ellipse(0,-20,7,8,0,0,7);ctx.fill();ctx.fillStyle='#583b43';ctx.beginPath();ctx.ellipse(0,-22,8,8,0,0,7);ctx.fill();ctx.fillStyle='#6d4650';ctx.beginPath();ctx.ellipse(0,-17,7,6,0,0,7);ctx.fill();ctx.fillStyle='#f6d4bb';ctx.beginPath();ctx.arc(-2,-20,1,0,7);ctx.fill();ctx.restore();
+}
+function drawMinimap(){const c=mctx,s=168;c.clearRect(0,0,s,s);c.fillStyle='#6f8878';c.fillRect(0,0,s,s);c.save();c.beginPath();c.arc(s/2,s/2,s/2,0,7);c.clip();const scale=.12;c.translate(s/2-player.x*scale,s/2-player.y*scale);c.fillStyle='#424e50';for(let i=-3;i<=3;i++){c.fillRect(i*CELL*scale-ROAD*scale/2,-2000*scale,ROAD*scale,4000*scale);c.fillRect(-2000*scale,i*CELL*scale-ROAD*scale/2,4000*scale,ROAD*scale)}c.fillStyle='#557d64';c.fillRect(-CELL*scale/2,-CELL*scale/2,CELL*scale,CELL*scale);for(const b of buildings){c.fillStyle='#b9ac92';c.fillRect(b.x*scale,b.y*scale,b.w*scale,b.h*scale)}c.fillStyle='#f3ce83';if(!objectiveDone){c.beginPath();c.arc(beacon.x*scale,beacon.y*scale,3,0,7);c.fill()}for(const car of cars){c.fillStyle=car===player.inCar?'#ffcd79':'#d78369';c.fillRect(car.x*scale-1,car.y*scale-1,3,3)}c.restore();c.fillStyle='#fff';c.beginPath();c.arc(84,84,3.5,0,7);c.fill();c.strokeStyle='#112534';c.lineWidth=2;c.stroke();c.strokeStyle='#d9faff99';c.lineWidth=1;c.beginPath();c.arc(84,84,8,0,7);c.stroke()}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function showToast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');toastTimer=3}
+let audio=null,musicTimer=null,engineOsc=null,engineGain=null;
+function initAudio(){if(audio)return;audio=new (window.AudioContext||window.webkitAudioContext)();const master=audio.createGain();master.gain.value=.18;master.connect(audio.destination);const pad=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain();pad.type='sine';pad.frequency.value=110;filter.type='lowpass';filter.frequency.value=500;gain.gain.value=.07;pad.connect(filter);filter.connect(gain);gain.connect(master);pad.start();const notes=[220,261.63,329.63,392,329.63,293.66,261.63,196];let idx=0;musicTimer=setInterval(()=>{if(!audio)return;pad.frequency.setTargetAtTime(radio?notes[(idx+4)%8]:notes[idx%8],audio.currentTime,.8);idx++},1600);const osc=audio.createOscillator();engineGain=audio.createGain();engineOsc=osc;osc.type='sawtooth';osc.frequency.value=48;engineGain.gain.value=.0001;const eg=audio.createBiquadFilter();eg.type='lowpass';eg.frequency.value=140;osc.connect(eg);eg.connect(engineGain);engineGain.connect(master);osc.start()}
+function toggleRadio(){radio=1-radio;showToast(radio?'Radio tuned to Lumen FM ♫':'Radio off · enjoy the city sounds')}
+function nearestCar(){let best=null,dist=100;for(const c of cars){const d=distance(c,player);if(d<dist){best=c;dist=d}}return dist<85?best:null}
+function interact(){if(player.inCar){const c=player.inCar;player.inCar=null;player.x=c.x+Math.cos(c.angle+Math.PI/2)*45;player.y=c.y+Math.sin(c.angle+Math.PI/2)*45;player.vx=c.speed*.25;player.vy=c.speed*.25;c.speed=0;showToast('Back on foot. The evening is yours.');return}const c=nearestCar();if(c){player.inCar=c;player.x=c.x;player.y=c.y;showToast('Keys? More like suggestions. Drive safe-ish.')}}
+function collide(o,r){o.x=Math.max(-WORLD+40,Math.min(WORLD-40,o.x));o.y=Math.max(-WORLD+40,Math.min(WORLD-40,o.y));for(const b of buildings){if(o.x>b.x-r&&o.x<b.x+b.w+r&&o.y>b.y-r&&o.y<b.y+b.h+r){const dx=Math.min(Math.abs(o.x-(b.x-r)),Math.abs(o.x-(b.x+b.w+r))),dy=Math.min(Math.abs(o.y-(b.y-r)),Math.abs(o.y-(b.y+b.h+r)));if(dx<dy)o.x=o.x<b.x+b.w/2?b.x-r:b.x+b.w+r;else o.y=o.y<b.y+b.h/2?b.y-r:b.y+b.h+r}}}
+function move(dt){const p=player,forward=(keys.has('w')||keys.has('arrowup'))?1:0,back=(keys.has('s')||keys.has('arrowdown'))?1:0,left=(keys.has('a')||keys.has('arrowleft'))?1:0,right=(keys.has('d')||keys.has('arrowright'))?1:0;
+ if(p.inCar){const c=p.inCar,throttle=forward-back,steer=right-left;c.speed+=throttle*(keys.has('shift')?360:250)*dt;c.speed*=Math.pow(keys.has('space')?.87:.985,dt*60);c.speed=Math.max(-120,Math.min(390,c.speed));c.angle+=steer*dt*(.7+Math.min(Math.abs(c.speed)/160,1.3))*Math.sign(c.speed||1);c.x+=Math.sin(c.angle)*c.speed*dt;c.y-=Math.cos(c.angle)*c.speed*dt;const ox=c.x,oy=c.y;collide(c,18);if(c.x!==ox||c.y!==oy)c.speed*=-.25;p.x=c.x;p.y=c.y;p.angle=c.angle-Math.PI/2;if(engineGain)engineGain.gain.setTargetAtTime(Math.abs(c.speed)/450*.07+.0001,audio.currentTime,.12)}
+ else{let ax=right-left,ay=back-forward,len=Math.hypot(ax,ay)||1;if(ax||ay){ax/=len;ay/=len;p.angle=Math.atan2(ay,ax)+Math.PI/2;p.walking+=dt*9}const speed=205*(keys.has('shift')?1.55:1);p.vx+=(ax*speed-p.vx)*Math.min(1,dt*10);p.vy+=(ay*speed-p.vy)*Math.min(1,dt*10);p.x+=p.vx*dt;p.y+=p.vy*dt;collide(p,10);if(engineGain)engineGain.gain.setTargetAtTime(.0001,audio.currentTime,.2)}
+ for(const c of cars)if(c.ai&&c!==p.inCar){c.x+=Math.sin(c.angle)*24*dt;c.y-=Math.cos(c.angle)*24*dt;if(Math.abs(c.x)>WORLD||Math.abs(c.y)>WORLD){c.x=Math.max(-WORLD,Math.min(WORLD,c.x));c.y=Math.max(-WORLD,Math.min(WORLD,c.y))}}
+}
+function updateHUD(dt){time+=dt;const mins=Math.floor(time*.8),hh=18+Math.floor((42+mins)/60),mm=(42+mins)%60;document.getElementById('clock').textContent=`${String(hh%24).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;document.getElementById('cash').textContent=`$ ${cash.toLocaleString()}`;
+ const dist=distance(player,beacon);if(!objectiveDone&&dist<50){objectiveDone=true;cash+=500;document.getElementById('objective').textContent='✓  Waterfront memories · $500';document.querySelector('.mission h2').textContent='Golden hour, earned';document.querySelector('.mission p').textContent='You made it. The marina is glowing, the city is humming. Keep exploring—there is always another little street.';showToast('Waterfront reached · $500 added to your wallet')}
+ const near=nearestCar(),prompt=document.getElementById('prompt');if(player.inCar){prompt.textContent='[ E ]  STEP OUT';prompt.classList.add('show')}else if(near){prompt.innerHTML='[ E ] &nbsp; BORROW THIS RIDE';prompt.classList.add('show')}else prompt.classList.remove('show');
+ const d=Math.hypot(player.x,player.y);document.getElementById('district').textContent=d<350?'GARDEN COMMONS':d<1050?'OLD QUARTER':d<1850?'MARINA DISTRICT':'OUTER HARBOR';
+ if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)document.getElementById('toast').classList.remove('show')}
+}
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const lookX=player.inCar?Math.sin(player.inCar.angle)*90:0,lookY=player.inCar?-Math.cos(player.inCar.angle)*90:0;camera.x+=(player.x+lookX-camera.x)*.09;camera.y+=(player.y+lookY-camera.y)*.09;
+ ctx.save();ctx.translate(W/2-camera.x*zoom,H/2-camera.y*zoom);ctx.scale(zoom,zoom);drawWorld();drawBeacon();for(const c of cars)if(c!==player.inCar)drawCar(c);if(player.inCar)drawCar(player.inCar);else drawHero();ctx.restore();
+ const shade=ctx.createLinearGradient(0,0,0,H);shade.addColorStop(0,'rgba(22,39,62,.05)');shade.addColorStop(1,'rgba(10,24,44,.24)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);const glow=ctx.createRadialGradient(W*.5,H*.47,40,W*.5,H*.47,Math.max(W,H)*.72);glow.addColorStop(0,'rgba(0,0,0,0)');glow.addColorStop(1,'rgba(7,15,27,.42)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);drawMinimap();requestAnimationFrame(frame)}
+let last=0;function frame(ts){const dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(started){move(dt);updateHUD(dt)}render()}
+function begin(){if(started)return;started=true;player.x=-565;player.y=-480;initAudio();document.getElementById('intro').classList.add('hide')}
+document.getElementById('start').addEventListener('click',begin);
+addEventListener('keydown',e=>{const key=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();if(!started){if(key==='enter')begin();return}if(key==='e'&&!e.repeat)interact();if(key==='r'&&!e.repeat)toggleRadio();keys.add(key)});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());canvas.addEventListener('wheel',e=>{zoom=Math.max(.68,Math.min(1.35,zoom+(e.deltaY<0?.08:-.08)))},{passive:true});
+for(const button of document.querySelectorAll('.mobile button')){const k=button.dataset.key;button.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='e')interact();else keys.add(k);button.setPointerCapture(e.pointerId)});button.addEventListener('pointerup',()=>keys.delete(k));button.addEventListener('pointercancel',()=>keys.delete(k))}
+requestAnimationFrame(frame);
+</script>
+</body></html>
